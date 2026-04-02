@@ -1,0 +1,676 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Mea+Culpa&family=Pinyon+Script&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: 'Roboto Mono', monospace;
+    background-color: black;
+    position: relative;
+    z-index: 1;
+    scroll-behavior: smooth;
+    animation-timeline: scroll();
+
+}
+
+body {
+    animation: smoothPage 1.0s ease forwards;
+    animation-timeline: view (10% 5%);
+}
+
+
+.burger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.burger div {
+    width: 100%;
+    height: 4px;
+    background-color: #bab2b2;
+    transition: all 0.3s ease;
+}
+
+
+.menu {
+    margin-top: 60px;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 40%;
+    height: 80%;
+    background-color: #fff;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    display: flex;
+    z-index: 100;
+}
+
+.menu.active {
+    left: 0;
+}
+
+.menu-left {
+    width: 35%;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.menu-left h3 {
+    margin-top: 30px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.menu-left a {
+    display: block;
+    margin: 10px 0;
+    font-size: 16px;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.menu-left a:hover {
+    color: #007bff;
+}
+
+.menu-right {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.menu-right img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.menu-right span {
+    color: #fff;
+    font-size: 20px;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    text-transform: uppercase;
+}
+
+
+.burger.active div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+
+
+
+@keyframes smoothPage {
+
+    from {
+        opacity: 0;
+        scale: 0.95;
+        filter: blur(10px);
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+
+}
+
+
+
+
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    z-index: 100;
+    color: white;
+}
+
+.logo a {
+    font-size: 2.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    display: inline-flex;
+    justify-content: center;
+    position: absolute;
+    text-decoration: none;
+    left: 46%;
+
+}
+
+.menu,
+.store {
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: end;
+    display: flex;
+    gap: 10px;
+}
+
+
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+
+}
+
+
+.hero-2 {
+    margin: auto;
+    position: relative;
+    height: 100vh;
+    width: 90%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    transition: all 0.2s ease-in;
+
+}
+
+
+
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 82%;
+    object-fit: cover;
+    z-index: -1;
+    transition: all 0.2s ease-in;
+}
+
+
+.hero-2:hover {
+    scale: 1.01;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    margin-top: 290px;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.hero-content button {
+    padding: 15px 20px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+    font-size: 10px;
+}
+
+.hero-content button:hover {
+    background: white;
+    color: black;
+}
+
+
+.salitaize {
+    font-size: 30px;
+}
+
+
+.hero-content-2 {
+    max-width: 800px;
+    padding: 20px;
+}
+
+
+
+.hero-content-2 h1 {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 800;
+    font-size: 10rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content-2 p {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.hero-content-2 button {
+    padding: 10px 10px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+    font-size: 10px;
+}
+
+.hero-content-2 button:hover {
+    background: white;
+    color: black;
+}
+
+.Maison {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    padding: 40px;
+
+}
+
+.cart {
+    position: relative;
+    width: 33%;
+    overflow: hidden;
+    border-radius: 10px;
+    border-bottom: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.cart img {
+    width: 98%;
+    height: 330px;
+    object-fit: cover;
+}
+
+.cart h1 {
+
+    color: white;
+}
+
+.cart a {
+
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+}
+
+.white {
+    margin-left: 150px;
+    font-size: 26px;
+    color: white;
+}
+
+.bug-x {
+    margin-left: 10%;
+    margin-top: 40px;
+}
+
+
+
+.Hyper {
+    width: 1300px;
+    height: 2100px;
+    background: linear-gradient(to top, rgb(0, 0, 0), rgb(23, 23, 23));
+    margin-left: 15%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 120px;
+    border-radius: 10px;
+    border: 1px solid rgb(60, 54, 54);
+
+}
+
+img {
+    transition: all 0.2s ease-in-out;
+}
+
+img:hover {
+    scale: 1.03;
+}
+
+.cart-1 {
+    padding: 30px;
+    margin-left: 11%;
+
+}
+
+
+
+
+
+
+.Sur {
+    width: 1600px;
+    margin-left: 120px;
+    margin-top: 120px;
+    background: linear-gradient(to top, rgb(0, 0, 0), rgb(29, 29, 29));
+    border: 1px solid rgb(44, 44, 44);
+
+}
+
+.Mesure {
+    margin-top: 160px;
+    color: white;
+    margin-left: 270px;
+    font-size: 25px;
+
+}
+
+.Mesure p {
+    font-size: 15px;
+
+}
+
+.cart-bug {
+    display: flex;
+    color: white;
+}
+
+.cart-bug,
+img {
+    width: 75%;
+}
+
+.text-bug {
+    padding: 50px;
+    font-size: 26px;
+}
+
+.text-bug p {
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+
+.text-bug a {
+    margin-top: 200px;
+    font-size: 15px;
+}
+
+
+.bugati-live {
+    margin-top: 100px;
+    color: white;
+    font-size: 28px;
+    margin-left: 15%;
+}
+
+.Live {
+    margin-top: 50px;
+    margin-left: 5%;
+    display: grid;
+    grid-template-columns: 600px 600px 600px;
+}
+
+
+
+.Live button {
+    margin-top: 50px;
+    width: 200px;
+    height: 50px;
+    padding: 5px 5px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-left: 120%;
+}
+
+
+.Live button:hover {
+    background: white;
+    color: black;
+}
+
+.footer {
+    margin-top: 120px;
+    background: #111111;
+    color: white;
+    padding: 60px 10%;
+    font-family: sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 200px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.footer h4 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: gray;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: #888;
+}
+
+@media (max-width:768px){
+
+header{
+    padding:20px;
+}
+
+.logo a{
+    font-size:15px;
+}
+
+.hero-content h1{
+    font-size:1rem;
+    margin-top:200px;
+}
+
+.hero-content-2 h1{
+    font-size:5rem;
+}
+
+
+.Mesure{
+    margin-right: 210px;
+    font-size: 15px;
+}
+
+.Maison{
+    flex-direction:column;
+}
+
+.cart{
+    width:100%;
+}
+
+.Sur{
+    width: 568px;
+    height: 600px;
+}
+
+.cart-bug{
+    width: 368px;
+}
+
+.text-bug{
+    font-size: 10px;
+}
+
+
+.bugati-live{
+    font-size: 15px;
+}
+
+
+.Hyper{
+    width: 568px;
+    grid-template-columns:250px 250px;
+    height:auto;
+}
+
+.cart-1{
+    width: 368px;
+    margin-left:0;
+}
+
+.cart-bug{
+    flex-direction:column;
+}
+
+.Live{
+    grid-template-columns:250px 250px 250px;
+}
+
+button{
+    font-size: 10px;
+}
+
+.menu{
+    width:60%;
+}
+
+.footer-container{
+    gap:60px;
+}
+
+}
+
+
+
+@media (max-width:480px){
+
+.hero-content h1{
+font-size:20px;
+margin-top:150px;
+}
+
+.hero-content-2 h1{
+font-size:40px;
+}
+
+.white{
+    font-size: 10px;
+}
+
+
+.logo{
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    
+    text-decoration: none;
+    background-image: url();
+
+}
+
+
+.Maison{
+flex-direction:column;
+}
+
+.cart{
+width:100%;
+}
+
+.Hyper{
+grid-template-columns:1fr;
+width:65%;
+}
+
+.Sur{
+width:100%;
+margin-left:0;
+}
+
+.Mesure{
+    font-size: 10px;
+}
+
+.Live{
+grid-template-columns:1fr;
+}
+
+
+.buttik{
+
+    display: none;
+}
+
+.footer-container{
+flex-direction:column;
+gap:40px;
+}
+
+}
